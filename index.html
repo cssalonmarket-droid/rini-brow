@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rini brow — 리니브로우 동탄</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-warm: #F2ECE1;
+    --ink: #1C1815;
+    --ink-soft: #6D645B;
+    --line: rgba(28, 24, 21, 0.12);
+    --gold: #B38E4C;
+    --gold-soft: rgba(179, 142, 76, 0.14);
+    --naver: #03C75A;
+    --kakao: #FEE500;
+    --radius: 18px;
+    --font-display: 'Bodoni Moda', Georgia, serif;
+    --font-serif: 'Hahmlet', Georgia, serif;
+    --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141210;
+      --surface: #1E1B18;
+      --surface-warm: #27221E;
+      --ink: #F5EFE6;
+      --ink-soft: #B2A89C;
+      --line: rgba(245, 239, 230, 0.13);
+      --gold: #D1AE6E;
+      --gold-soft: rgba(209, 174, 110, 0.16);
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-en {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+  .brand-ko {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: none;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  @media (min-width: 760px) {
+    .nav-links { display: flex; }
+  }
+
+  /* Hero */
+  .hero {
+    padding: 36px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @media (min-width: 840px) {
+    .hero { padding: 56px 0 72px; }
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 48px; }
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(28px, 4.4vw, 46px);
+    line-height: 1.28;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .hero h1 em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+    display: block;
+    font-size: clamp(32px, 5vw, 54px);
+    line-height: 1.08;
+    margin-bottom: 6px;
+  }
+  .hero-desc {
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 44ch;
+    margin-bottom: 22px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+  .stat-pill strong { font-weight: 600; }
+  .stat-pill .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 12px;
+    align-items: end;
+  }
+  .arch-frame {
+    border-radius: 999px 999px 14px 14px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+  }
+  .card-frame {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: var(--surface-warm);
+    border: 1px solid var(--line);
+  }
+  .arch-frame img, .card-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Section chrome */
+  section { padding: 52px 0; border-bottom: 1px solid var(--line); }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .sec-kicker {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .sec-title {
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .sec-sub { color: var(--ink-soft); font-size: 14px; max-width: 42ch; }
+
+  /* Pillars */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 720px) {
+    .pillars { grid-template-columns: repeat(3, 1fr); }
+  }
+  .pillar {
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .pillar-no {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 26px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .pillar h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .pillar p { font-size: 14px; color: var(--ink-soft); }
+
+  /* Menu Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 20px;
+    min-width: 0;
+  }
+  .tab {
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .tab.active {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .menu-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .menu-list { grid-template-columns: repeat(2, 1fr); }
+  }
+  .menu-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 20px 22px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-align: left;
+    transition: border-color .2s, transform .15s;
+  }
+  .menu-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .menu-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .menu-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .menu-desc { font-size: 13px; color: var(--ink-soft); }
+  .menu-right { text-align: right; flex-shrink: 0; }
+  .menu-price { font-family: var(--font-serif); font-size: 17px; font-weight: 600; }
+  .menu-pick { font-size: 11px; color: var(--gold); margin-top: 4px; }
+
+  /* Simulator */
+  .sim-box {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    align-items: center;
+  }
+  @media (min-width: 760px) {
+    .sim-box { grid-template-columns: 1fr 1fr; padding: 32px; }
+  }
+  .sim-stage {
+    background: var(--surface-warm);
+    border-radius: 14px;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+  }
+  .sim-controls { display: flex; flex-direction: column; gap: 18px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 13px;
+    background: transparent;
+  }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  input[type="range"] { width: 100%; accent-color: var(--gold); }
+
+  /* Gallery */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  }
+  .g-item {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+  }
+  .g-item img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .g-cap { padding: 12px 14px; }
+  .g-cap strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .g-cap span { display: block; font-size: 12px; color: var(--ink-soft); }
+
+  /* Credentials */
+  .cred-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 720px) {
+    .cred-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .cred-item {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .cred-year {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold);
+    min-width: 52px;
+  }
+  .cred-text { font-size: 14px; }
+
+  /* Booking */
+  .book-card {
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  @media (min-width: 820px) {
+    .book-card { grid-template-columns: 1.15fr 0.85fr; padding: 34px; }
+  }
+  .label-sm {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .book-actions { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+  .btn-naver {
+    display: flex; align-items: center; justify-content: center;
+    padding: 15px 18px; border-radius: 12px;
+    background: var(--naver); color: #fff; font-weight: 600; font-size: 14px;
+  }
+  .btn-kakao {
+    display: flex; align-items: center; justify-content: center;
+    padding: 15px 18px; border-radius: 12px;
+    background: var(--kakao); color: #191600; font-weight: 600; font-size: 14px;
+  }
+  .btn-ig {
+    display: flex; align-items: center; justify-content: center;
+    padding: 13px 18px; border-radius: 12px;
+    border: 1px solid var(--line); font-size: 13px; font-weight: 500;
+  }
+  .summary-box {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface-warm);
+    font-size: 14px;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(15, 13, 11, 0.86);
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lb-inner {
+    max-width: 520px; width: 100%;
+    background: var(--surface); border-radius: 18px; overflow: hidden;
+  }
+  .lb-inner img { width: 100%; max-height: 70vh; object-fit: contain; background: #111; }
+  .lb-foot {
+    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+
+  footer {
+    padding: 32px 0 12px;
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <span class="brand-en">Rini brow</span>
+      <span class="brand-ko">리니브로우 · 동탄</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#menu">시술 메뉴</a>
+      <a href="#sim">컬 시뮬레이터</a>
+      <a href="#space">공간·인증</a>
+      <a href="#book">예약하기</a>
+    </nav>
+    <a href="#book" class="nav-cta">100% 예약제 · 문의</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">DONGTAN · 1:1 PRIVATE STUDIO</div>
+        <h1>
+          <em>Lashes, Brows &amp; Lips</em>
+          내 얼굴이니까,<br>한 올까지 더 꼼꼼하게
+        </h1>
+        <p class="hero-desc">
+          시술한 티가 도드라지기보다 원래 내 눈매와 인상이 자연스럽게 또렷해지도록. 동탄 센타프라자 1층, 이은진 원장의 1:1 맞춤 브로우·래쉬 스튜디오입니다.
+        </p>
+        <div class="hero-stats">
+          <div class="stat-pill"><span class="dot"></span><span>네이버 평점 <strong>4.96</strong> · 리뷰 <strong>228</strong></span></div>
+          <div class="stat-pill"><span class="dot"></span><span>첫 방문 <strong>5,000원</strong> 할인</span></div>
+        </div>
+        <div class="hero-actions">
+          <a href="#book" class="btn-primary">시술 골라서 예약하기</a>
+          <a href="#menu" class="btn-outline">시술 메뉴 · 가격 보기</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="arch-frame">
+          <img src="assets/img-04.jpg" alt="이은진 원장 1:1 시술 모습">
+        </div>
+        <div class="card-frame">
+          <img src="assets/img-02.jpg" alt="동탄 리니브로우 매장 외관">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="pillars">
+        <div class="pillar">
+          <div class="pillar-no">01 · Natural</div>
+          <h3>원래 내 것 같은 자연스러움</h3>
+          <p>과한 디자인보다 얼굴 골격과 모질에 맞춰, 민낯에도 이질감 없는 인상을 만듭니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">02 · Timeless</div>
+          <h3>시간이 지나도 어색하지 않게</h3>
+          <p>유행을 좇는 모양 대신, 잔흔과 탈각 이후까지 계산한 균형 잡힌 디자인을 제안합니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-no">03 · Hygiene</div>
+          <h3>정품 색소와 매 시술 소독</h3>
+          <p>환경부 인증 PERMA BLEND 정식 수입 색소와 UV 소독기로 안심할 수 있는 위생을 지킵니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Signature Menu</span>
+          <h2 class="sec-title">시술 메뉴 및 가격 안내</h2>
+        </div>
+        <p class="sec-sub">원하는 시술을 누르면 아래 예약 화면에 바로 담깁니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="lash">속눈썹펌 (Lash lift)</button>
+        <button class="tab" data-tab="ext">속눈썹연장 (Extension)</button>
+        <button class="tab" data-tab="brow">눈썹 · 입술 · 아이라인</button>
+      </div>
+
+      <div class="menu-list" id="menu-list"></div>
+    </div>
+  </section>
+
+  <section id="sim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Lash Preview</span>
+          <h2 class="sec-title">내 눈매에 맞는 컬 미리보기</h2>
+        </div>
+        <p class="sec-sub">평소 메이크업 스타일에 따라 컬 강도와 길이를 미리 비교해 보세요.</p>
+      </div>
+
+      <div class="sim-box">
+        <div class="sim-stage">
+          <svg id="lash-svg" viewBox="0 0 320 180" width="100%" height="180" aria-label="속눈썹 컬 시뮬레이션">
+            <path d="M22 142 Q160 88 298 142" fill="none" stroke="currentColor" stroke-width="2" opacity="0.25"/>
+            <g id="lash-hairs" stroke="currentColor" stroke-linecap="round" fill="none"></g>
+          </svg>
+          <div id="curl-note" style="font-size:13px; color:var(--ink-soft); text-align:center; margin-top:8px;"></div>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <span class="label-sm">컬 종류 선택</span>
+            <div class="chip-row" id="curl-chips">
+              <button class="chip" data-curl="N">N컬 · 내추럴</button>
+              <button class="chip active" data-curl="C">C컬 · 부드러운 또렷함</button>
+              <button class="chip" data-curl="D">D컬 · 시원한 업</button>
+            </div>
+          </div>
+          <div>
+            <span class="label-sm">모 길이: <strong id="len-val">10</strong>mm</span>
+            <input type="range" id="len-range" min="8" max="12" step="1" value="10">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="space">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Space &amp; Credentials</span>
+          <h2 class="sec-title">리니브로우 공간과 원장 이력</h2>
+        </div>
+        <p class="sec-sub">사진을 누르면 크게 볼 수 있어요.</p>
+      </div>
+
+      <div class="gallery" style="margin-bottom:24px;">
+        <button class="g-item" data-img="assets/img-02.jpg" data-title="센타프라자 1층 리니브로우" data-desc="상가 안쪽 엘리베이터 맞은편 · 100% 예약제">
+          <img src="assets/img-02.jpg" alt="리니브로우 매장 외관">
+          <div class="g-cap"><strong>센타프라자 1층 외관</strong><span>엘리베이터 맞은편</span></div>
+        </button>
+        <button class="g-item" data-img="assets/img-01.jpg" data-title="프라이빗 시술실" data-desc="편안한 베드에서 쉬는 동안 꼼꼼하게 완성돼요.">
+          <img src="assets/img-01.jpg" alt="리니브로우 시술실">
+          <div class="g-cap"><strong>아늑한 시술실</strong><span>1:1 예약제 프라이빗 공간</span></div>
+        </button>
+        <button class="g-item" data-img="assets/img-04.jpg" data-title="이은진 원장 직접 시술" data-desc="내 얼굴처럼 세심하게 결을 잡습니다.">
+          <img src="assets/img-04.jpg" alt="1:1 시술 장면">
+          <div class="g-cap"><strong>1:1 맞춤 시술</strong><span>이은진 원장 전담 케어</span></div>
+        </button>
+        <button class="g-item" data-img="assets/img-03.jpg" data-title="대회 수상 및 조직위원 위촉" data-desc="2023 제16회 국제바디아트콘테스트 조직위원 위촉장">
+          <img src="assets/img-03.jpg" alt="위촉장과 트로피">
+          <div class="g-cap"><strong>수상 · 조직위원 위촉</strong><span>국제바디아트콘테스트</span></div>
+        </button>
+      </div>
+
+      <div class="cred-grid">
+        <div class="cred-item"><span class="cred-year">2022</span><span class="cred-text">제13회 국제바디아트콘테스트 반영구 부문 수상</span></div>
+        <div class="cred-item"><span class="cred-year">2023</span><span class="cred-text">제16회 국제바디아트콘테스트 대회 조직위원 위촉 (이은진 원장)</span></div>
+        <div class="cred-item"><span class="cred-year">2024</span><span class="cred-text">속눈썹뷰티디자인전문가 2급 자격 취득</span></div>
+        <div class="cred-item"><span class="cred-year">Cert.</span><span class="cred-text">르멜라(LEMELLA) 공식 인증 멜라티스트 · PERMA BLEND 정품 사용</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" style="border-bottom:0;">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Reservation</span>
+          <h2 class="sec-title">간편 예약 · 문의하기</h2>
+        </div>
+        <p class="sec-sub">원하시는 시술과 시간대를 고르면 카톡 문의 문구가 자동으로 준비됩니다.</p>
+      </div>
+
+      <div class="book-card">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div>
+            <span class="label-sm">01 · 희망 시술</span>
+            <div class="chip-row" id="book-svcs"></div>
+          </div>
+          <div>
+            <span class="label-sm">02 · 희망 시간대</span>
+            <div class="chip-row" id="book-slots"></div>
+          </div>
+          <div class="summary-box">
+            <span class="label-sm" style="margin-bottom:4px;">선택 내용 확인</span>
+            <strong id="book-summary"></strong>
+          </div>
+        </div>
+
+        <div class="book-actions">
+          <a class="btn-naver" href="https://map.naver.com/p/search/리니브로우 동탄" target="_blank" rel="noopener">네이버 예약 · 위치 바로가기</a>
+          <button class="btn-kakao" id="kakao-btn" type="button">카카오톡 문의 문구 복사하기</button>
+          <a class="btn-ig" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">인스타그램 @rini__brow 시술 사례 보기</a>
+          <p style="font-size:12px; color:var(--ink-soft);">100% 예약제 · 동탄 센타프라자 1층 (상가 안쪽 엘리베이터 맞은편)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Rini brow · 리니브로우 동탄 (이은진 원장)</span>
+    <span>@rini__brow · 네이버예약 ‘리니브로우’ 검색</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-inner">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-foot">
+      <div>
+        <strong id="lb-title" style="display:block; font-size:14px;"></strong>
+        <span id="lb-desc" style="font-size:12px; color:var(--ink-soft);"></span>
+      </div>
+      <button id="lb-close" style="padding:8px 14px; border-radius:999px; border:1px solid var(--line); font-size:12px;">닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const MENU = {
+    lash: [
+      { badge: "첫 방문 혜택", name: "첫방문 이벤트펌", desc: "자연스러운 C컬/J컬 기본 맞춤 펌", price: "35,000원" },
+      { badge: "인기", name: "수분 케라틴펌", desc: "모 손상을 줄이고 촉촉하게 컬링 유지", price: "40,000원" },
+      { badge: "프리미엄", name: "블랙에센스 영양펌", desc: "진한 블랙 틴팅 + 고농축 영양 케어", price: "45,000원" }
+    ],
+    ext: [
+      { badge: "1:1 맞춤", name: "Signature lash", desc: "눈매·모질에 맞춘 시그니처 연장 디자인", price: "상담 안내" },
+      { badge: "맞춤 디자인", name: "Lash extension", desc: "자연스러움부터 또렷한 볼륨까지 선택", price: "상담 안내" }
+    ],
+    brow: [
+      { badge: "자연결", name: "자연눈썹 반영구", desc: "원래 눈썹결과 어우러지는 세밀한 결 표현", price: "상담 안내" },
+      { badge: "생기 톤업", name: "틴트입술 · 프리미엄 입술", desc: "칙칙한 입술 톤 보정 및 자연스러운 혈색", price: "상담 안내" },
+      { badge: "또렷한 눈매", name: "아이라인", desc: "점막 위주 깔끔하고 번짐 없는 라인", price: "상담 안내" }
+    ]
+  };
+
+  let curTab = "lash";
+  let selSvc = "속눈썹펌 (첫방문 이벤트펌)";
+  let selSlot = "평일 오후";
+
+  function renderMenu(){
+    const list = document.getElementById("menu-list");
+    list.innerHTML = MENU[curTab].map(m => `
+      <button class="menu-card" type="button" data-pick="${m.name}">
+        <div>
+          <span class="menu-badge">${m.badge}</span>
+          <div class="menu-name">${m.name}</div>
+          <div class="menu-desc">${m.desc}</div>
+        </div>
+        <div class="menu-right">
+          <div class="menu-price">${m.price}</div>
+          <div class="menu-pick">예약에 담기 →</div>
+        </div>
+      </button>
+    `).join("");
+    list.querySelectorAll(".menu-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selSvc = btn.dataset.pick;
+        renderBook();
+        document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  }
+
+  document.querySelectorAll(".tab").forEach(t => {
+    t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+      t.classList.add("active");
+      curTab = t.dataset.tab;
+      renderMenu();
+    });
+  });
+  renderMenu();
+
+  // Lash simulator
+  let curl = "C", len = 10;
+  const NOTES = {
+    N: "내추럴(N컬) — 화장 안 한 날에도 원래 내 속눈썹처럼 자연스러운 결.",
+    C: "C컬 — 가장 많이 찾는 기본 컬. 또렷하면서도 부담 없이 부드러워요.",
+    D: "D컬 — 확 올라간 컬. 답답해 보이는 눈매를 시원하게 열어줘요."
+  };
+  function drawLash(){
+    const g = document.getElementById("lash-hairs");
+    const k = { N: 0.14, C: 0.38, D: 0.65 }[curl];
+    const L = len * 5.2;
+    let out = "";
+    for (let i = 0; i < 17; i++) {
+      const t = 0.06 + 0.88 * (i / 16);
+      const x = 22 + 276 * t;
+      const y = 142 - 108 * t * (1 - t);
+      const a = (t - 0.5) * 1.25;
+      const dx = Math.sin(a), dy = -Math.cos(a);
+      const cx = x + dx * L * 0.55, cy = y + dy * L * 0.55;
+      const ex = x + dx * L * (1 - k * 0.35) + (t < 0.5 ? -1 : 1) * k * L * 0.14;
+      const ey = y + dy * L * (1 - k * 0.2) - k * L * 0.45;
+      out += `<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke-width="1.6"/>`;
+    }
+    g.innerHTML = out;
+    document.getElementById("curl-note").textContent = NOTES[curl];
+    document.getElementById("len-val").textContent = String(len);
+  }
+  document.querySelectorAll("#curl-chips .chip").forEach(c => {
+    c.addEventListener("click", () => {
+      document.querySelectorAll("#curl-chips .chip").forEach(x => x.classList.remove("active"));
+      c.classList.add("active");
+      curl = c.dataset.curl;
+      drawLash();
+    });
+  });
+  document.getElementById("len-range").addEventListener("input", e => {
+    len = Number(e.target.value);
+    drawLash();
+  });
+  drawLash();
+
+  // Gallery lightbox
+  const lb = document.getElementById("lightbox");
+  document.querySelectorAll(".g-item").forEach(el => {
+    el.addEventListener("click", () => {
+      document.getElementById("lb-img").src = el.dataset.img;
+      document.getElementById("lb-title").textContent = el.dataset.title;
+      document.getElementById("lb-desc").textContent = el.dataset.desc;
+      lb.classList.add("open");
+    });
+  });
+  document.getElementById("lb-close").addEventListener("click", () => lb.classList.remove("open"));
+  lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+
+  // Booking
+  const SVCS = ["속눈썹펌 (첫방문 이벤트펌)", "수분 케라틴펌", "속눈썹연장", "자연눈썹", "틴트입술", "아이라인"];
+  const SLOTS = ["평일 오전", "평일 오후", "평일 저녁", "주말"];
+  function renderBook(){
+    const sv = document.getElementById("book-svcs");
+    const sl = document.getElementById("book-slots");
+    sv.innerHTML = SVCS.map(v => `<button class="chip ${selSvc===v?'active':''}" type="button">${v}</button>`).join("");
+    sl.innerHTML = SLOTS.map(v => `<button class="chip ${selSlot===v?'active':''}" type="button">${v}</button>`).join("");
+    sv.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { selSvc = b.textContent; renderBook(); }));
+    sl.querySelectorAll("button").forEach(b => b.addEventListener("click", () => { selSlot = b.textContent; renderBook(); }));
+    document.getElementById("book-summary").textContent = `${selSvc} · ${selSlot} 희망`;
+  }
+  renderBook();
+
+  const kBtn = document.getElementById("kakao-btn");
+  kBtn.addEventListener("click", () => {
+    const msg = `[리니브로우 예약 문의] ${selSvc} / ${selSlot} 희망합니다.`;
+    const done = () => {
+      kBtn.textContent = "문구 복사 완료! 카톡에서 붙여넣기 해주세요";
+      setTimeout(() => { kBtn.textContent = "카카오톡 문의 문구 복사하기"; }, 3000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(done, done);
+    } else { done(); }
+  });
+})();
+</script>
+</body>
+</html>
