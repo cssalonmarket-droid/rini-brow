@@ -686,6 +686,63 @@
     .work-card.is-wide { grid-column: auto; }
     .work-card.is-wide img { aspect-ratio: 3 / 4; }
   }
+  /* 실제 시술 포트폴리오 (정사각 컷) */
+  .work-card.is-square img { aspect-ratio: 1 / 1; }
+  .work-card.is-square.is-wide img { aspect-ratio: 4 / 3; }
+  @media (min-width: 760px) {
+    .work-card.is-square.is-wide img { aspect-ratio: 1 / 1; }
+  }
+  .wc-media { display: block; position: relative; overflow: hidden; }
+  .wc-media img { transition: transform .45s ease; }
+  .work-card:hover .wc-media img { transform: scale(1.035); }
+  @media (prefers-reduced-motion: reduce) {
+    .wc-media img { transition: none; }
+    .work-card:hover .wc-media img { transform: none; }
+  }
+  .wc-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    color: #6B5646;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 6px rgba(28, 24, 21, 0.14);
+    backdrop-filter: blur(3px);
+  }
+  .wc-badge.b-lash { color: #8A6A2F; }
+  .wc-badge.b-brow { color: #6B5646; }
+  .wc-badge.b-lip { color: #A85466; }
+  @media (prefers-color-scheme: dark) {
+    .wc-badge { background: rgba(20, 18, 16, 0.8); color: #EFE5D8; }
+    .wc-badge.b-lash { color: #E0BE7C; }
+    .wc-badge.b-brow { color: #D9C3AF; }
+    .wc-badge.b-lip { color: #EDA0B1; }
+  }
+  .wp-head, .ws-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 14px;
+    margin: 26px 0 12px;
+  }
+  .wp-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .wp-count { font-size: 12px; color: var(--ink-soft); }
+  .ws-head { margin-top: 34px; padding-top: 24px; border-top: 1px solid var(--line); }
+  @media (min-width: 760px) {
+    .works-grid--space { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  }
   .wc-cap { display: block; padding: 12px 14px; }
   .wc-cap strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
   .wc-cap span { display: block; font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
@@ -952,33 +1009,121 @@
           <span class="sec-kicker">Signature Works</span>
           <h2 class="sec-title">리니브로우 실제 시술 · 공간</h2>
         </div>
-        <p class="sec-sub">보정 없이 담은 실제 시술 현장과 공간입니다. 사진을 누르면 크게 볼 수 있어요.</p>
+        <p class="sec-sub">보정 없이 담은 실제 시술 사진 9컷과 스튜디오 공간입니다. 사진을 누르면 크게 볼 수 있어요.</p>
       </div>
 
-      <button class="works-feature" type="button" data-img="assets/img-04.jpg" data-title="이은진 원장 1:1 맞춤 시술" data-desc="상담부터 마무리까지 이은진 원장이 직접 시술합니다.">
+      <button class="works-feature" type="button" data-img="assets/work-05.jpg" data-title="속눈썹펌 클로즈업 — 한 올 한 올 뭉침 없는 컬" data-desc="눈매와 모질에 맞춰 컬의 세기와 방향을 정한 실제 시술 사진입니다.">
         <span class="wf-media">
-          <img src="assets/img-04.jpg" alt="이은진 원장이 고객의 속눈썹을 1:1로 시술하는 모습" loading="lazy">
+          <img src="assets/work-05.jpg" alt="리니브로우 속눈썹펌 실제 시술 클로즈업 — 뭉침 없이 올라간 컬" width="600" height="600" loading="lazy">
         </span>
         <span class="wf-body">
-          <span class="wf-tag">In studio · 1:1</span>
-          <strong class="wf-title">눈매와 모질을 보고, 한 올씩 맞춰갑니다</strong>
-          <span class="wf-text">상담에서 눈매와 모질을 확인하고 컬과 디자인을 정한 뒤, 이은진 원장이 마무리까지 직접 시술합니다. 시술 중에는 편하게 눈을 감고 쉬셔도 됩니다.</span>
-          <span class="wf-meta"><span>5평 프라이빗 시술실</span><span>100% 예약제</span><span>정품 색소 · 매 시술 소독</span></span>
+          <span class="wf-tag">Real work · 속눈썹펌</span>
+          <strong class="wf-title">붙이지 않아도, 눈매가 또렷해지는 컬</strong>
+          <span class="wf-text">눈매와 모질을 먼저 보고 컬의 세기와 방향을 정합니다. 한 올 한 올 뭉침 없이 올라가 아이라인을 그리지 않아도 눈이 또렷해집니다.</span>
+          <span class="wf-meta"><span>1:1 맞춤 컬</span><span>정품 재료</span><span>매 시술 소독</span></span>
         </span>
       </button>
 
+      <div class="wp-head">
+        <h3 class="wp-title">시술 포트폴리오</h3>
+        <p class="wp-count">실제 시술 9컷 · 속눈썹펌 · 자연눈썹 · 틴트입술</p>
+      </div>
+
       <div class="works-grid">
+        <button class="work-card is-square" type="button" data-img="assets/work-01.jpg" data-title="틴트입술 — 맑은 생기 립" data-desc="입술 전체에 은은하게 번지는 컬러로 생기를 더한 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-01.jpg" alt="리니브로우 틴트입술 실제 시술 — 맑은 생기 립" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lip">틴트입술</span>
+          </span>
+          <span class="wc-cap"><strong>틴트입술</strong><span>맑은 생기 립 연출</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-02.jpg" data-title="자연눈썹 — 결을 살린 내추럴 브로우" data-desc="본연의 눈썹 결을 살려 자연스럽게 정돈한 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-02.jpg" alt="리니브로우 자연눈썹 실제 시술 — 결을 살린 내추럴 브로우" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-brow">자연눈썹</span>
+          </span>
+          <span class="wc-cap"><strong>자연눈썹</strong><span>결을 살린 내추럴 브로우</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-03.jpg" data-title="속눈썹펌 — 자연스럽게 올라간 컬" data-desc="힘을 주지 않아도 눈을 뜨면 자연스럽게 올라간 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-03.jpg" alt="리니브로우 속눈썹펌 실제 시술 — 자연스럽게 올라간 컬" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lash">속눈썹펌</span>
+          </span>
+          <span class="wc-cap"><strong>속눈썹펌</strong><span>자연스럽게 올라간 컬</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-04.jpg" data-title="자연눈썹 시술 직후 — 또렷한 눈썹 라인" data-desc="시술 직후의 또렷하고 깔끔한 눈썹 라인을 담은 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-04.jpg" alt="리니브로우 자연눈썹 시술 직후 — 또렷하고 깔끔한 눈썹 라인" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-brow">자연눈썹</span>
+          </span>
+          <span class="wc-cap"><strong>자연눈썹 · 시술 직후</strong><span>또렷하고 깔끔한 눈썹 라인</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-05.jpg" data-title="속눈썹펌 클로즈업 — 뭉침 없는 컬링" data-desc="한 올 한 올 뭉침 없이 올라간 컬을 가까이서 담았습니다.">
+          <span class="wc-media">
+            <img src="assets/work-05.jpg" alt="리니브로우 속눈썹펌 클로즈업 — 한 올 한 올 뭉침 없는 컬링" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lash">속눈썹펌</span>
+          </span>
+          <span class="wc-cap"><strong>속눈썹펌 · 클로즈업</strong><span>한 올 한 올 뭉침 없는 컬링</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-06.jpg" data-title="틴트입술 클로즈업 — Rinibrow 프리미엄 립 타투" data-desc="입술 결에 맞춰 색을 올린 리니브로우 프리미엄 립 타투 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-06.jpg" alt="리니브로우 프리미엄 립 타투 클로즈업 — 선명한 레드 컬러" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lip">틴트입술</span>
+          </span>
+          <span class="wc-cap"><strong>틴트입술 · 클로즈업</strong><span>Rinibrow 프리미엄 립 타투</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-07.jpg" data-title="속눈썹펌 측면 — 눈매에 맞춘 C컬 업" data-desc="눈매의 흐름에 맞춰 C컬로 올린 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-07.jpg" alt="리니브로우 속눈썹펌 측면 — 눈매에 맞춘 C컬 업" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lash">속눈썹펌</span>
+          </span>
+          <span class="wc-cap"><strong>속눈썹펌 · 측면</strong><span>눈매에 맞춘 C컬 업</span></span>
+        </button>
+        <button class="work-card is-square" type="button" data-img="assets/work-08.jpg" data-title="틴트입술 전후 비교 — 민낯을 밝혀주는 컬러" data-desc="시술 전후를 나란히 담았습니다. 민낯이 밝아지는 틴트입술 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-08.jpg" alt="리니브로우 틴트입술 전후 비교 — 민낯을 밝혀주는 틴트입술" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lip">틴트입술</span>
+          </span>
+          <span class="wc-cap"><strong>틴트입술 · 전후 비교</strong><span>민낯을 밝혀주는 틴트입술</span></span>
+        </button>
+        <button class="work-card is-square is-wide" type="button" data-img="assets/work-09.jpg" data-title="자연눈썹 + 속눈썹펌 — 민낯 완성 데일리 조합" data-desc="자연눈썹과 속눈썹펌을 함께 한 민낯 완성 조합의 실제 시술 사진입니다.">
+          <span class="wc-media">
+            <img src="assets/work-09.jpg" alt="리니브로우 자연눈썹과 속눈썹펌을 함께 한 민낯 완성 조합" width="600" height="600" loading="lazy">
+            <span class="wc-badge b-lash">자연눈썹 + 속눈썹펌</span>
+          </span>
+          <span class="wc-cap"><strong>민낯 완성</strong><span>자연눈썹 + 속눈썹펌 데일리 조합</span></span>
+        </button>
+      </div>
+
+      <div class="ws-head">
+        <h3 class="wp-title">시술실 · 공간 · 원장</h3>
+        <p class="wp-count">5평 프라이빗 시술실 · 100% 예약제</p>
+      </div>
+
+      <div class="works-grid works-grid--space">
+        <button class="work-card" type="button" data-img="assets/img-04.jpg" data-title="이은진 원장 1:1 맞춤 시술" data-desc="상담부터 마무리까지 이은진 원장이 직접 시술합니다.">
+          <span class="wc-media">
+            <img src="assets/img-04.jpg" alt="이은진 원장이 고객의 속눈썹을 1:1로 시술하는 모습" loading="lazy">
+          </span>
+          <span class="wc-cap"><strong>이은진 원장 1:1 시술</strong><span>상담부터 마무리까지 직접</span></span>
+        </button>
         <button class="work-card" type="button" data-img="assets/img-01.jpg" data-title="5평 프라이빗 시술실" data-desc="한 분만을 위해 준비된 아늑한 1:1 시술 공간입니다.">
-          <img src="assets/img-01.jpg" alt="리니브로우 5평 프라이빗 시술실 내부" loading="lazy">
+          <span class="wc-media">
+            <img src="assets/img-01.jpg" alt="리니브로우 5평 프라이빗 시술실 내부" loading="lazy">
+          </span>
           <span class="wc-cap"><strong>5평 프라이빗 시술실</strong><span>한 분만을 위한 1:1 공간</span></span>
         </button>
         <button class="work-card" type="button" data-img="assets/img-02.jpg" data-title="센타프라자 1층 매장 외관" data-desc="동탄 남광장 새마을금고·국민은행 건물, 상가 안쪽 엘리베이터 맞은편 노란색 문.">
-          <img src="assets/img-02.jpg" alt="센타프라자 1층 리니브로우 매장 외관과 간판" loading="lazy">
+          <span class="wc-media">
+            <img src="assets/img-02.jpg" alt="센타프라자 1층 리니브로우 매장 외관과 간판" loading="lazy">
+          </span>
           <span class="wc-cap"><strong>센타프라자 1층 외관</strong><span>엘리베이터 맞은편 노란색 문</span></span>
         </button>
-        <button class="work-card is-wide" type="button" data-img="assets/img-03.jpg" data-title="국제뷰티아트콘테스트 위촉장·트로피" data-desc="2023 제16회 국제바디아트콘테스트 조직위원 위촉장과 수상 트로피.">
-          <img src="assets/img-03.jpg" alt="국제뷰티아트콘테스트 위촉장과 트로피" loading="lazy">
-          <span class="wc-cap"><strong>수상 · 조직위원 위촉</strong><span>국제뷰티아트콘테스트 위촉장과 트로피</span></span>
+        <button class="work-card" type="button" data-img="assets/img-03.jpg" data-title="국제뷰티아트콘테스트 위촉장·트로피" data-desc="2023 제16회 국제바디아트콘테스트 조직위원 위촉장과 수상 트로피.">
+          <span class="wc-media">
+            <img src="assets/img-03.jpg" alt="국제뷰티아트콘테스트 위촉장과 트로피" loading="lazy">
+          </span>
+          <span class="wc-cap"><strong>수상 · 조직위원 위촉</strong><span>국제뷰티아트콘테스트</span></span>
         </button>
       </div>
 
