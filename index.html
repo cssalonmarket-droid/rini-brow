@@ -67,10 +67,31 @@
       ],
       "sameAs": [
         "https://www.instagram.com/rini__brow/",
+        "https://m.place.naver.com/place/1486628459",
         "https://map.naver.com/p/search/리니브로우%20동탄"
       ],
       "priceRange": "₩35,000 ~",
       "currenciesAccepted": "KRW",
+      "paymentAccepted": "현금, 신용카드, 화성 지역화폐(카드형·모바일형), 제로페이, 간편결제",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://m.place.naver.com/place/1486628459/ticket",
+          "inLanguage": "ko",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        },
+        "result": { "@type": "Reservation", "name": "네이버 예약 (바로확정)" }
+      },
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "4.96",
@@ -125,10 +146,18 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "영업시간과 휴무일은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "월요일부터 토요일까지 10:00~20:00 운영하며, 매주 일요일은 정기휴무입니다. 100% 예약제로 운영하므로 방문 전에 네이버 예약으로 시간을 잡아 주세요. 공휴일 휴무는 네이버 플레이스 공지에서 안내합니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "위치와 주차는 어떻게 되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "경기도 화성시 동탄구 동탄반석로 124, 센타프라자 1층 111호입니다. 상가 안쪽 엘리베이터 맞은편이라 처음 방문에도 찾기 쉽습니다. 주차 가능 여부와 주차 위치는 예약하실 때 함께 안내드립니다."
+            "text": "경기도 화성시 동탄구 동탄반석로 124, 센타프라자 1층 111호입니다. 동탄 남광장 새마을금고·국민은행 건물이며, 상가 안쪽 엘리베이터 맞은편 노란색 문이라 처음 방문에도 찾기 쉽습니다. 센타프라자 건물 주차장을 무료로 이용할 수 있고, 만차 시 근처 다은 공영주차장에서 1시간 30분을 지원합니다."
           }
         },
         {
@@ -136,7 +165,15 @@
           "name": "예약은 어떻게 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "100% 예약제로 운영합니다. 네이버에서 '리니브로우'를 검색해 네이버 예약으로 잡으시거나, 인스타그램 @rini__brow DM·카카오톡 문의로 원하는 시술과 시간대를 알려주시면 됩니다. 이 페이지의 간편 예약에서 시술과 시간대를 고르면 카톡 문의 문구가 자동으로 준비됩니다."
+            "text": "100% 예약제이며 네이버 예약으로 바로 확정됩니다. 네이버 예약(https://m.place.naver.com/place/1486628459/ticket)에서 원하는 시술과 시간을 고르면 예약금 2만 원을 결제하고 확정되며, 잔금은 현장에서 결제합니다. 인스타그램 @rini__brow DM·카카오톡 문의로도 예약할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "결제 수단은 무엇이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "화성 지역화폐(카드형·모바일형), 제로페이, 간편결제, 신용카드, 현금 모두 사용할 수 있습니다."
           }
         },
         {
@@ -612,6 +649,44 @@
   }
   .cred-text { font-size: 14px; }
 
+  /* Visit info */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .info-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .info-card {
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .info-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .info-main {
+    display: block;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .info-card p { font-size: 13px; color: var(--ink-soft); }
+  .info-card p strong { color: var(--ink); }
+  .info-route {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+
   /* Booking */
   .book-card {
     padding: 26px;
@@ -695,6 +770,7 @@
       <a href="#menu">시술 메뉴</a>
       <a href="#sim">컬 시뮬레이터</a>
       <a href="#space">공간·인증</a>
+      <a href="#info">이용 안내</a>
       <a href="#book">예약하기</a>
     </nav>
     <a href="#book" class="nav-cta">100% 예약제 · 문의</a>
@@ -716,6 +792,7 @@
         <div class="hero-stats">
           <div class="stat-pill"><span class="dot"></span><span>네이버 평점 <strong>4.96</strong> · 리뷰 <strong>228</strong></span></div>
           <div class="stat-pill"><span class="dot"></span><span>첫 방문 <strong>5,000원</strong> 할인</span></div>
+          <div class="stat-pill"><span class="dot"></span><span>영업 <strong>10:00–20:00</strong> · 일요일 휴무</span></div>
         </div>
         <div class="hero-actions">
           <a href="#book" class="btn-primary">시술 골라서 예약하기</a>
@@ -850,6 +927,36 @@
     </div>
   </section>
 
+  <section id="info">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Visit Info</span>
+          <h2 class="sec-title">영업시간 · 주차 · 결제 안내</h2>
+        </div>
+        <p class="sec-sub">네이버 플레이스에 등록된 운영 정보와 같습니다. 방문 전에 확인해 주세요.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-label">영업시간</span>
+          <strong class="info-main">10:00 – 20:00</strong>
+          <p>월~토 운영, <strong>매주 일요일 정기휴무</strong>. 100% 예약제이며 공휴일 휴무는 네이버 예약 공지에서 안내드립니다.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-label">주차</span>
+          <strong class="info-main">건물 내 무료 주차</strong>
+          <p>센타프라자 건물 주차장을 무료로 이용하실 수 있습니다. 만차 시 근처 <strong>다은 공영주차장</strong>에서 <strong>1시간 30분</strong>을 지원합니다.</p>
+        </div>
+        <div class="info-card">
+          <span class="info-label">결제 · 예약</span>
+          <strong class="info-main">화성 지역화폐 · 제로페이</strong>
+          <p>화성 지역화폐(카드형·모바일형), 제로페이, 간편결제 모두 가능합니다. 네이버 예약은 <strong>바로확정</strong>이며 <strong>예약금 2만 원</strong>을 결제합니다.</p>
+        </div>
+      </div>
+      <p class="info-route">오시는 길 · 센타프라자 1층 상가 안쪽, 엘리베이터 맞은편 노란색 문 (동탄 남광장 새마을금고·국민은행 건물)</p>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <div class="sec-head">
@@ -861,12 +968,20 @@
       </div>
       <div class="faq-list">
         <details class="faq-item" open>
+          <summary>영업시간과 휴무일은 어떻게 되나요?</summary>
+          <p>월~토 <strong>10:00~20:00</strong> 운영하며, <strong>매주 일요일은 정기휴무</strong>입니다. 100% 예약제라 방문 전에 네이버 예약으로 시간을 잡아 주세요. 공휴일 휴무는 네이버 플레이스 공지에서 안내드립니다.</p>
+        </details>
+        <details class="faq-item">
           <summary>위치와 주차는 어떻게 되나요?</summary>
-          <p>경기도 화성시 동탄구 동탄반석로 124, <strong>센타프라자 1층 111호</strong>입니다. 상가 안쪽 엘리베이터 맞은편이라 처음 방문에도 찾기 쉽습니다. 주차 가능 여부와 주차 위치는 예약하실 때 함께 안내드립니다.</p>
+          <p>경기도 화성시 동탄구 동탄반석로 124, <strong>센타프라자 1층 111호</strong>입니다. 동탄 남광장 새마을금고·국민은행 건물이고, 상가 안쪽 엘리베이터 맞은편 노란색 문이라 처음 방문에도 찾기 쉽습니다. <strong>건물 주차장을 무료</strong>로 이용할 수 있으며, 만차 시 근처 <strong>다은 공영주차장에서 1시간 30분</strong>을 지원합니다.</p>
         </details>
         <details class="faq-item">
           <summary>예약은 어떻게 하나요?</summary>
-          <p><strong>100% 예약제</strong>로 운영합니다. 네이버에서 ‘리니브로우’를 검색해 네이버 예약으로 잡으시거나, 인스타그램 @rini__brow DM·카카오톡 문의로 원하는 시술과 시간대를 알려주시면 됩니다. 이 페이지의 ‘간편 예약’에서 시술과 시간대를 고르면 카톡 문의 문구가 자동으로 준비됩니다.</p>
+          <p><strong>100% 예약제</strong>이며 네이버 예약은 <strong>바로확정</strong>됩니다. 아래 네이버 예약 버튼에서 원하는 시술과 시간을 고르면 <strong>예약금 2만 원</strong> 결제로 예약이 확정되고, 잔금은 현장에서 결제합니다. 인스타그램 @rini__brow DM·카카오톡 문의로도 가능합니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary>결제 수단은 무엇이 있나요?</summary>
+          <p><strong>화성 지역화폐(카드형·모바일형)</strong>, <strong>제로페이</strong>, 간편결제, 신용카드, 현금 모두 사용할 수 있습니다.</p>
         </details>
         <details class="faq-item">
           <summary>첫 방문 할인과 유지 기간은 어떻게 되나요?</summary>
@@ -903,10 +1018,12 @@
         </div>
 
         <div class="book-actions">
-          <a class="btn-naver" href="https://map.naver.com/p/search/리니브로우 동탄" target="_blank" rel="noopener">네이버 예약 · 위치 바로가기</a>
+          <a class="btn-naver" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">네이버 예약 바로가기 · 바로확정</a>
+          <a class="btn-ig" href="https://map.naver.com/p/search/리니브로우 동탄" target="_blank" rel="noopener">네이버 지도 · 길찾기</a>
           <button class="btn-kakao" id="kakao-btn" type="button">카카오톡 문의 문구 복사하기</button>
           <a class="btn-ig" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">인스타그램 @rini__brow 시술 사례 보기</a>
-          <p style="font-size:12px; color:var(--ink-soft);">100% 예약제 · 동탄 센타프라자 1층 (상가 안쪽 엘리베이터 맞은편)</p>
+          <p style="font-size:12px; color:var(--ink-soft);">100% 예약제 · 동탄 센타프라자 1층 (상가 안쪽 엘리베이터 맞은편) · 10:00~20:00 (일요일 휴무)</p>
+          <p style="font-size:12px; color:var(--ink-soft);">네이버 예약 바로확정 · 예약금 2만 원 · 화성 지역화폐·제로페이 결제 가능</p>
         </div>
       </div>
     </div>
@@ -916,7 +1033,8 @@
 <div class="wrap">
   <footer>
     <span>Rini brow · 리니브로우 동탄 (이은진 원장)</span>
-    <span>@rini__brow · 네이버예약 ‘리니브로우’ 검색</span>
+    <span>@rini__brow · 네이버 예약 바로확정</span>
+    <span>10:00–20:00 · 일요일 휴무 · 화성 지역화폐·제로페이</span>
   </footer>
 </div>
 
@@ -1046,7 +1164,7 @@
 
   // Booking
   const SVCS = ["속눈썹펌 (첫방문 이벤트펌)", "수분 케라틴펌", "속눈썹연장", "자연눈썹", "틴트입술", "아이라인"];
-  const SLOTS = ["평일 오전", "평일 오후", "평일 저녁", "주말"];
+  const SLOTS = ["평일 오전", "평일 오후", "평일 저녁", "토요일"];
   function renderBook(){
     const sv = document.getElementById("book-svcs");
     const sl = document.getElementById("book-slots");
