@@ -39,6 +39,29 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://cssalonmarket-droid.github.io/rini-brow/#website",
+      "url": "https://cssalonmarket-droid.github.io/rini-brow/",
+      "name": "리니브로우 동탄 (Rini brow)",
+      "alternateName": ["Rini brow", "리니브로우 동탄", "리니브로우 동탄 눈썹&속눈썹"],
+      "description": "동탄 센타프라자 1층 리니브로우 공식 홈페이지. 속눈썹펌·속눈썹연장·자연눈썹·틴트입술 가격과 시술 가이드, 오시는 길 안내.",
+      "inLanguage": "ko-KR",
+      "publisher": { "@id": "https://cssalonmarket-droid.github.io/rini-brow/#salon" },
+      "hasPart": [
+        { "@id": "https://cssalonmarket-droid.github.io/rini-brow/eyelash.html" },
+        { "@id": "https://cssalonmarket-droid.github.io/rini-brow/brow-lip.html" },
+        { "@id": "https://cssalonmarket-droid.github.io/rini-brow/visit.html" }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://cssalonmarket-droid.github.io/rini-brow/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://cssalonmarket-droid.github.io/rini-brow/" },
+        { "@type": "ListItem", "position": 2, "name": "시술별 상세 가이드", "item": "https://cssalonmarket-droid.github.io/rini-brow/#guides" }
+      ]
+    },
+    {
       "@type": ["BeautySalon", "HealthAndBeautyBusiness", "LocalBusiness"],
       "@id": "https://cssalonmarket-droid.github.io/rini-brow/#salon",
       "name": "리니브로우 동탄 (Rini brow)",
@@ -68,7 +91,10 @@
       "sameAs": [
         "https://www.instagram.com/rini__brow/",
         "https://m.place.naver.com/place/1486628459",
-        "https://map.naver.com/p/search/리니브로우%20동탄"
+        "https://map.naver.com/p/search/리니브로우%20동탄",
+        "https://blog.naver.com/toldboy/224510054522",
+        "https://blog.naver.com/toldboy/224510102588",
+        "https://blog.naver.com/toldboy/224510158872"
       ],
       "priceRange": "₩35,000 ~",
       "currenciesAccepted": "KRW",
@@ -600,6 +626,54 @@
   .faq-item p strong { color: var(--ink); }
   .menu-pick { font-size: 11px; color: var(--gold); margin-top: 4px; }
 
+  /* 시술별 상세 가이드 */
+  .guide-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) { .guide-grid { grid-template-columns: repeat(3, 1fr); } }
+  .guide-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 22px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    transition: border-color .2s, transform .15s;
+  }
+  .guide-card:hover { border-color: var(--gold); transform: translateY(-1px); }
+  .guide-card em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+  }
+  .guide-card strong { font-family: var(--font-serif); font-size: 16.5px; font-weight: 600; }
+  .guide-card span { font-size: 13px; color: var(--ink-soft); }
+  .guide-card .go { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--gold); }
+  .ref-row { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .ref-title {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .ref-links { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .ref-links { grid-template-columns: repeat(3, 1fr); } }
+  .ref-links a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface-warm);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .ref-links a:hover { color: var(--gold); }
+  .ref-links small { font-size: 11.5px; color: var(--ink-soft); font-weight: 400; }
+
   /* Signature Works */
   .works-feature {
     display: grid;
@@ -1017,6 +1091,48 @@
     </div>
   </section>
 
+  <section id="guides">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Detail Guides</span>
+          <h2 class="sec-title">시술별 상세 가이드 · 오시는 길</h2>
+        </div>
+        <p class="sec-sub">가격과 특징, 유지 기간과 관리법을 시술별 페이지에 더 자세히 정리했습니다.</p>
+      </div>
+
+      <div class="guide-grid">
+        <a class="guide-card" href="eyelash.html">
+          <em>Lash</em>
+          <strong>속눈썹펌 · 속눈썹연장 가이드</strong>
+          <span>6종 가격 비교, 컬·모질별 추천, 유지 기간 4~6주, 시술 후 관리법</span>
+          <span class="go">가이드 보기 →</span>
+        </a>
+        <a class="guide-card" href="brow-lip.html">
+          <em>Brow &amp; Lip</em>
+          <strong>자연눈썹 · 틴트입술 가이드</strong>
+          <span>자연눈썹 150,000원~, 틴트입술 250,000원~, 정품 색소·UV 소독, 원장 이력</span>
+          <span class="go">가이드 보기 →</span>
+        </a>
+        <a class="guide-card" href="visit.html">
+          <em>Visit</em>
+          <strong>오시는 길 · 주차 · 예약</strong>
+          <span>센타프라자 1층 111호, 무료 주차, 화성 지역화폐·제로페이, 예약금 2만 원</span>
+          <span class="go">가이드 보기 →</span>
+        </a>
+      </div>
+
+      <div class="ref-row">
+        <span class="ref-title">네이버 블로그 참고 가이드</span>
+        <div class="ref-links">
+          <a href="https://blog.naver.com/toldboy/224510054522" target="_blank" rel="noopener">동탄 속눈썹펌 후기 · 시술 과정과 유지 기간<small>blog.naver.com/toldboy</small></a>
+          <a href="https://blog.naver.com/toldboy/224510102588" target="_blank" rel="noopener">동탄 자연눈썹 반영구 상담 후기<small>blog.naver.com/toldboy</small></a>
+          <a href="https://blog.naver.com/toldboy/224510158872" target="_blank" rel="noopener">첫 방문 35,000원 · 위생 관리 안내<small>blog.naver.com/toldboy</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="works">
     <div class="wrap">
       <div class="sec-head">
@@ -1277,6 +1393,7 @@
 <div class="wrap">
   <footer>
     <span>Rini brow · 리니브로우 동탄 (이은진 원장)</span>
+    <span><a href="eyelash.html">속눈썹 가이드</a> · <a href="brow-lip.html">눈썹·입술 가이드</a> · <a href="visit.html">오시는 길</a></span>
     <span>@rini__brow · 네이버 예약 바로확정</span>
     <span>10:00–20:00 · 일요일 휴무 · 화성 지역화폐·제로페이</span>
   </footer>
