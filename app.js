@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const slides = $$('.slide');
-const names = ['입구', '첫 방문', '한 올씩', '길이', '눈썹', '입술', '가격', '매장', '오시는 길'].slice(0, slides.length);
+const names = ['입구', '첫 방문', '한 올씩', '길이', '눈썹', '입술', '가격', '매장', '수강', '오시는 길'].slice(0, slides.length);
 const hdr = $('#hdr'), dock = $('#dock');
 const cur = $('#cur'), tot = $('#tot'), dot = $('#progDot'), plabel = $('#progLabel');
 tot.textContent = String(slides.length).padStart(2, '0');
@@ -150,6 +150,25 @@ for (let i = 0; i < 16; i++) {
   p.setAttribute('d', `M-200 ${y} C 0 ${y - 30 + (i % 3) * 18}, 300 ${y + 40 - (i % 4) * 14}, 800 ${y - 10}`);
   flow.appendChild(p);
 }
+
+// ---------- class inquiry: pick three, copy the message, open KakaoTalk ----------
+const pickd = {};
+const askSum = $('#askSum');
+const askText = () => `[리니브로우 수강 문의] 과정: ${pickd.course} / 경험: ${pickd.exp} / 시작: ${pickd.when}`;
+$$('#s-academy .opts').forEach((g) => {
+  const bs = $$('button', g);
+  pickd[g.dataset.k] = bs.find((b) => b.getAttribute('aria-pressed') === 'true').textContent;
+  bs.forEach((b) => b.addEventListener('click', () => {
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    pickd[g.dataset.k] = b.textContent; askSum.textContent = askText();
+  }));
+});
+askSum.textContent = askText();
+$('#askGo').addEventListener('click', () => {
+  const ok = $('#askOk');
+  try { navigator.clipboard.writeText(askText()).then(() => { ok.textContent = '복사됐어요. 열린 카톡 채팅창에 붙여넣어 보내 주세요.'; }, () => { ok.textContent = '복사가 안 되면 위 내용을 그대로 적어 보내 주세요.'; }); }
+  catch (err) { ok.textContent = '복사가 안 되면 위 내용을 그대로 적어 보내 주세요.'; }
+});
 
 // ---------- shop photo rail ----------
 const rail = $('#rail');
