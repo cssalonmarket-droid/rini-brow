@@ -27,9 +27,9 @@ const setIdx = (i) => {
 };
 const io = new IntersectionObserver((es) => {
   es.forEach((e) => {
-    if (e.isIntersecting && e.intersectionRatio > 0.55) { setIdx(slides.indexOf(e.target)); e.target.classList.add('in'); enter(e.target); }
+    if (e.isIntersecting && e.intersectionRatio > 0.5) { setIdx(slides.indexOf(e.target)); e.target.classList.add('in'); enter(e.target); }
   });
-}, { threshold: [0, 0.55, 0.9] });
+}, { threshold: [0, 0.5, 0.55, 0.9] });
 slides.forEach((s) => io.observe(s));
 $('#prev').addEventListener('click', () => go(idx - 1));
 $('#next').addEventListener('click', () => go(idx + 1));
