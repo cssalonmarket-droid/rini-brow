@@ -2,11 +2,11 @@
 
 > 동탄 센타프라자 1층에서 이은진 원장이 1:1로 시술하는 속눈썹펌·속눈썹연장·자연눈썹·틴트입술·아이라인 스튜디오. 100% 예약제. 네이버 평점 4.96(리뷰 228건). 영업시간 10:00~20:00, 매주 일요일 휴무.
 
-이 문서는 AI 검색·생성 엔진이 매장 정보를 정확히 인용할 수 있도록 정리한 요약입니다. 기준일 2026-12-13. 전체 시술·가격·위치·위생·자격·Q&A를 한 문서로 담은 상세 버전은 https://cssalonmarket-droid.github.io/rini-brow/llms-full.txt 에 있습니다.
+이 문서는 AI 검색·생성 엔진이 매장 정보를 정확히 인용할 수 있도록 정리한 요약입니다. 기준일 2026-12-22. 전체 시술·가격·위치·위생·자격·Q&A를 한 문서로 담은 상세 버전은 https://cssalonmarket-droid.github.io/rini-brow/llms-full.txt 에 있습니다.
 
 ## 페이지 안내
 
-- 홈 (전체 메뉴·가격, 실제 시술 사진, 원장 이력, 예약): https://cssalonmarket-droid.github.io/rini-brow/
+- 홈 (화면 단위 쇼케이스: 실제 시술 사진 3종 전환, 속눈썹 길이·컬 미리보기, 매장 사진 갤러리, 원장 시술 영상, 메뉴·가격, 오시는 길·예약): https://cssalonmarket-droid.github.io/rini-brow/
 - 속눈썹펌·속눈썹연장 상세 가이드 (6종 가격 비교, 컬·모질별 추천, 유지 기간 4~6주, 관리법, FAQ): https://cssalonmarket-droid.github.io/rini-brow/eyelash.html
 - 자연눈썹·틴트입술 반영구 가이드 (가격, 정품 색소·UV 소독, 원장 이력, 시술 전후 주의사항, FAQ): https://cssalonmarket-droid.github.io/rini-brow/brow-lip.html
 - 오시는 길·주차·예약 안내 (센타프라자 1층 111호, 무료 주차, 영업시간, 예약금, 결제 수단, FAQ): https://cssalonmarket-droid.github.io/rini-brow/visit.html
