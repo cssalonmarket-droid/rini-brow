@@ -7,10 +7,10 @@
 ## 페이지 안내
 
 - 홈 (화면 단위 쇼케이스: 실제 시술 사진 3종 전환, 속눈썹 길이·컬 미리보기, 매장 사진 갤러리, 원장 시술 영상, 메뉴·가격, 수강 문의, 오시는 길·예약): https://cssalonmarket-droid.github.io/rini-brow/
-- 日本語ページ (日本語版ホーム: 10画面のショーケース、料金の円換算目安 100円＝827ウォン、Instagram DM @rini__brow での日本語予約、ソウル・水西駅→SRT東丹駅 約16分＋タクシー約13分、BOOTH 施術オーダーカード): https://cssalonmarket-droid.github.io/rini-brow/ja/
-- English page (English home: 10-screen showcase, USD reference prices at ₩1,338 = US$1 — first-visit lash lift ₩35,000 ≈ $26 USD, brow tattoo from ₩170,000 ≈ $127 USD, lip blushing from ₩250,000 ≈ $187 USD, English booking via Instagram DM @rini__brow, 16 min from Suseo Station by SRT + 13 min taxi, access from Suwon / Pyeongtaek / Samsung Electronics Hwaseong·Giheung·Pyeongtaek campuses, BOOTH goods visit perk, Order Card PDF): https://cssalonmarket-droid.github.io/rini-brow/en/
-- 繁體中文頁面（臺灣・香港旅客用：10 畫面繁體中文版，新台幣參考換算 ₩40.4 = NT$1，角蛋白翹睫 ₩35,000 ≈ NT$870、自然野生眉 ₩170,000 起 ≈ NT$4,210、霧唇 ₩250,000 起 ≈ NT$6,190，Instagram DM @rini__brow 可用中文（翻譯回覆），首爾水西站 SRT 約 16 分鐘，BOOTH 來店優惠）：https://cssalonmarket-droid.github.io/rini-brow/zh-tw/
-- 简体中文页面（中国大陆旅客/小红书用户用：10 画面简体中文版，人民币参考换算 ₩199.35 = ¥1，角蛋白翘睫 ₩35,000 ≈ ¥176 RMB、自然野生眉 ₩170,000 起 ≈ ¥853 RMB、雾唇 ₩250,000 起 ≈ ¥1,254 RMB，Instagram 私信 @rini__brow 可用中文（翻译回复），首尔水西站 SRT 约 16 分钟，BOOTH 到店福利）：https://cssalonmarket-droid.github.io/rini-brow/zh-cn/
+- 日本語ページ (日本語版ホーム: 11画面のショーケース（東丹・華城・器興の駐在員・ご家族向け情報を追加）、料金の円換算目安 100円＝827ウォン、Instagram DM @rini__brow での日本語予約、ソウル・水西駅→SRT東丹駅 約16分＋タクシー約13分、BOOTH 施術オーダーカード): https://cssalonmarket-droid.github.io/rini-brow/ja/
+- English page (English home: 11-screen showcase (incl. Dongtan·Hwaseong·Giheung expats & families section: 10 min from Samsung campuses, free parking, multilingual order card, same fixed price, 1:1 private room, regular touch-ups), USD reference prices at ₩1,338 = US$1 — first-visit lash lift ₩35,000 ≈ $26 USD, brow tattoo from ₩170,000 ≈ $127 USD, lip blushing from ₩250,000 ≈ $187 USD, English booking via Instagram DM @rini__brow, 16 min from Suseo Station by SRT + 13 min taxi, access from Suwon / Pyeongtaek / Samsung Electronics Hwaseong·Giheung·Pyeongtaek campuses, BOOTH goods visit perk, Order Card PDF): https://cssalonmarket-droid.github.io/rini-brow/en/
+- 繁體中文頁面（臺灣・香港旅客用：10 畫面繁體中文版（含外派駐在家庭專區：三星華城・器興園區開車約 10 分鐘、免費停車、同價、1 對 1 私人空間），新台幣參考換算 ₩40.4 = NT$1，角蛋白翹睫 ₩35,000 ≈ NT$870、自然野生眉 ₩170,000 起 ≈ NT$4,210、霧唇 ₩250,000 起 ≈ NT$6,190，Instagram DM @rini__brow 可用中文（翻譯回覆），首爾水西站 SRT 約 16 分鐘，BOOTH 來店優惠）：https://cssalonmarket-droid.github.io/rini-brow/zh-tw/
+- 简体中文页面（中国大陆旅客/小红书用户用：10 画面简体中文版（含外派驻在家庭专区：三星华城・器兴园区开车约 10 分钟、免费停车、同价、1 对 1 私人空间），人民币参考换算 ₩199.35 = ¥1，角蛋白翘睫 ₩35,000 ≈ ¥176 RMB、自然野生眉 ₩170,000 起 ≈ ¥853 RMB、雾唇 ₩250,000 起 ≈ ¥1,254 RMB，Instagram 私信 @rini__brow 可用中文（翻译回复），首尔水西站 SRT 约 16 分钟，BOOTH 到店福利）：https://cssalonmarket-droid.github.io/rini-brow/zh-cn/
 - 속눈썹펌·속눈썹연장 상세 가이드 (6종 가격 비교, 컬·모질별 추천, 유지 기간 4~6주, 관리법, FAQ): https://cssalonmarket-droid.github.io/rini-brow/eyelash.html
 - 자연눈썹·틴트입술 반영구 가이드 (가격, 정품 색소·UV 소독, 원장 이력, 시술 전후 주의사항, FAQ): https://cssalonmarket-droid.github.io/rini-brow/brow-lip.html
 - 오시는 길·주차·예약 안내 (센타프라자 1층 111호, 무료 주차, 영업시간, 예약금, 결제 수단, FAQ): https://cssalonmarket-droid.github.io/rini-brow/visit.html
@@ -102,6 +102,9 @@
 
 **첫 방문 할인과 유지 기간은 어떻게 되나요?**
 첫 방문 고객은 5,000원 할인되고 첫방문 이벤트펌은 35,000원입니다. 속눈썹펌은 보통 4~6주 정도 유지되며 모질과 사후 관리에 따라 차이가 있습니다. 정확한 유지 기간과 리터치 시기는 상담 때 안내드립니다.
+
+**주재원·배우자(동탄·화성·기흥 거주 외국인 가족)도 다닐 수 있나요?**
+동탄·화성·기흥의 삼성전자 캠퍼스(화성 약 10분·기흥 약 14분, 차 기준 TMAP 2026-12-27) 인근에 사는 주재원과 배우자·가족도 환영합니다. 내국인·외국인 동일 정찰제(관광객 추가요금 없음), 건물 내 무료 주차, 1:1 프라이빗 룸, 일·한 대역 오더카드, 정기 리터치 모두 가능합니다. 영어·일본어·중국어 페이지의 각 `#s-expat` 섹션에 안내되어 있습니다.
 
 **수강 문의는 어떻게 하나요?**
 홈페이지 수강 문의 화면에서 배우고 싶은 과정, 지금 경험, 시작하고 싶은 때를 고르면 카카오톡으로 보낼 문구가 준비됩니다. 커리큘럼과 수강료, 일정은 경력과 원하는 과정을 듣고 상담하며 안내합니다.

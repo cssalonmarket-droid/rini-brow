@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const slides = $$('.slide');
-const names = ['Intro', 'First visit', 'One by one', 'Length', 'Brows', 'Lips', 'Pricing', 'Studio', 'Class', 'Visit'].slice(0, slides.length);
+const names = ['Intro', 'First visit', 'One by one', 'Length', 'Brows', 'Lips', 'Pricing', 'Studio', 'Class', 'Expats', 'Visit'].slice(0, slides.length);
 const hdr = $('#hdr'), dock = $('#dock');
 const cur = $('#cur'), tot = $('#tot'), dot = $('#progDot'), plabel = $('#progLabel');
 tot.textContent = String(slides.length).padStart(2, '0');

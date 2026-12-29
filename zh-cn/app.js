@@ -3,7 +3,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const slides = $$('.slide');
-const names = ['入口', '首次到店', '一根一根', '长度与卷度', '眉', '雾唇', '价目', '沙龙', '课程', '交通'].slice(0, slides.length);
+const names = ['入口', '首次到店', '一根一根', '长度与卷度', '眉', '雾唇', '价目', '沙龙', '课程', '外派', '交通'].slice(0, slides.length);
 const hdr = $('#hdr'), dock = $('#dock');
 const cur = $('#cur'), tot = $('#tot'), dot = $('#progDot'), plabel = $('#progLabel');
 tot.textContent = String(slides.length).padStart(2, '0');
