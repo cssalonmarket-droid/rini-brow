@@ -2,6 +2,40 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4: 리니브로우 글로벌 홈페이지 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-243DB3QBZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-243DB3QBZ2');
+</script>
+<script>
+  /* 예약·문의 CTA 클릭 추적 → GA4 이벤트 booking_click (channel, page_lang) */
+  (function () {
+    var CHANNELS = [
+      { re: /place\.naver\.com/i, channel: 'naver_place' },
+      { re: /instagram\.com\/rini__brow/i, channel: 'instagram_dm' },
+      { re: /pf\.kakao\.com/i, channel: 'kakao_talk' },
+      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' }
+    ];
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      var a = el && el.closest ? el.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      for (var i = 0; i < CHANNELS.length; i++) {
+        if (CHANNELS[i].re.test(href)) {
+          gtag('event', 'booking_click', {
+            channel: CHANNELS[i].channel,
+            page_lang: document.documentElement.lang || ''
+          });
+          break;
+        }
+      }
+    }, true);
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rini brow — 东滩韩式美睫店｜角蛋白翘睫・野生眉・雾唇｜水西站 SRT 16 分钟</title>
 <meta name="description" content="Rini brow 位于韩国京畿道东滩（동탄）Centa Plaza 1 楼 111 号，是一对一预约制的私人美容店。韩式角蛋白翘睫首次 ₩35,000（≈ ¥176 RMB）、美睫嫁接 ₩55,000 起、自然野生眉 ₩170,000 起（≈ ¥853 RMB）、雾唇 ₩250,000 起（≈ ¥1,254 RMB）。从首尔水西站乘 SRT 约 16 分钟到东滩站，再打车约 13 分钟。100% 预约制；可用中文私信 Instagram @rini__brow（借助翻译工具回复），也可用 Naver 预约。">

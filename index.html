@@ -2,6 +2,40 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) — GA4: 리니브로우 글로벌 홈페이지 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-243DB3QBZ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-243DB3QBZ2');
+</script>
+<script>
+  /* 예약·문의 CTA 클릭 추적 → GA4 이벤트 booking_click (channel, page_lang) */
+  (function () {
+    var CHANNELS = [
+      { re: /place\.naver\.com/i, channel: 'naver_place' },
+      { re: /instagram\.com\/rini__brow/i, channel: 'instagram_dm' },
+      { re: /pf\.kakao\.com/i, channel: 'kakao_talk' },
+      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' }
+    ];
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      var a = el && el.closest ? el.closest('a[href]') : null;
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      for (var i = 0; i < CHANNELS.length; i++) {
+        if (CHANNELS[i].re.test(href)) {
+          gtag('event', 'booking_click', {
+            channel: CHANNELS[i].channel,
+            page_lang: document.documentElement.lang || ''
+          });
+          break;
+        }
+      }
+    }, true);
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rini brow — 리니브로우 동탄</title>
 <meta name="description" content="동탄 센타프라자 1층 리니브로우(Rini brow). 네이버 평점 4.96(리뷰 228건), 이은진 원장 1:1 맞춤 속눈썹펌(첫방문 35,000원)·속눈썹연장·자연눈썹·틴트입술 스튜디오. 실제 시술 사진과 속눈썹 길이·컬 미리보기, 수강 문의, 100% 예약제.">
