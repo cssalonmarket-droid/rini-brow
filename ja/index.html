@@ -17,7 +17,8 @@
       { re: /place\.naver\.com/i, channel: 'naver_place' },
       { re: /instagram\.com\/rini__brow/i, channel: 'instagram_dm' },
       { re: /pf\.kakao\.com/i, channel: 'kakao_talk' },
-      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' }
+      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' },
+      { re: /klook\.com\/[a-z-]+\/activity\/263419/i, channel: 'klook' }
     ];
     document.addEventListener('click', function (e) {
       var el = e.target;
@@ -175,6 +176,20 @@
             ]
           },
           "result": { "@type": "Reservation", "name": "Instagram DMでの予約相談（日本語）" }
+        },
+        {
+          "@type": "ReserveAction",
+          "name": "Klookオンライン予約（カード決済）",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.klook.com/ja/activity/263419/",
+            "inLanguage": "ja",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": { "@type": "Reservation", "name": "Klook予約（Rini Brow アクティビティ 263419）" }
         }
       ],
       "aggregateRating": {
@@ -260,7 +275,7 @@
         {
           "@type": "Question",
           "name": "日本語で予約できますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい。Instagram @rini__brow（https://www.instagram.com/rini__brow/）に日本語でDMを送ってご予約ください。Naver予約（https://m.place.naver.com/place/1486628459/ticket）は即時確定で、予約金20,000ウォン（≈¥2,400）をオンラインでお支払いし、残額は店舗で精算します。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "はい。Instagram @rini__brow（https://www.instagram.com/rini__brow/）に日本語でDMを送ってご予約ください。Naver予約（https://m.place.naver.com/place/1486628459/ticket）は即時確定で、予約金20,000ウォン（≈¥2,400）をオンラインでお支払いし、残額は店舗で精算します。また、Klook（https://www.klook.com/ja/activity/263419/）ならカード決済で予約でき、24時間前まで無料キャンセルです。" }
         },
         {
           "@type": "Question",
@@ -424,7 +439,7 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 <p class="tag"><i></i>初回限定 · まつ毛パーマ</p>
 <p class="big" data-count="35000">35,000<small>ウォン</small></p>
 <p class="unit">はじめてご来店の方だけのイベント価格です。<span style="display:block;margin-top:4px;font-size:14px;letter-spacing:0">≈ ¥4,200 <small style="font-size:11px;font-weight:500">／ 100円＝827ウォン基準・参考</small></span></p>
-<div class="btnrow"><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">この価格で予約</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DM（日本語OK）</a></div>
+<div class="btnrow"><a class="pill light" href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klookで予約</a><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">この価格で予約</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DM（日本語OK）</a></div>
 <ul class="mini"><li>水分ケラチンパーマ<b>40,000 <span class="yen">≈¥4,800</span></b></li><li>ブラックエッセンス栄養パーマ<b>45,000 <span class="yen">≈¥5,400</span></b></li></ul>
 </div>
 <div class="macro"><img src="../assets/res4.jpg" alt="まつ毛パーマの仕上がり近景"></div>
@@ -581,10 +596,11 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 </table>
 <p class="fx">₩は韓国ウォン。円換算（≈¥）は100円＝827ウォン基準の参考価格で、お支払いはウォン建て・韓国人のお客様と同一料金（観光価格・追加料金なし）です。初回のお客様は5,000ウォン（≈¥600）OFF。眉・リップは仕上がりの範囲によりカウンセリング後に確定します。</p>
 <div class="cta-row">
+<a class="pill" href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klookで予約（カード決済OK）</a>
 <a class="pill" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naverで予約（即時確定）</a>
 <a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DMで日本語予約</a>
 </div>
-<p class="note">まつ毛エクステ・Signature lash・メンズ眉は、目元を拝見してカウンセリング後にご案内します。<br>Naver予約は予約金20,000ウォン（≈¥2,400）で確定し、残額は店舗でお支払いいただきます。</p>
+<p class="note">まつ毛エクステ・Signature lash・メンズ眉は、目元を拝見してカウンセリング後にご案内します。<br>Naver予約は予約金20,000ウォン（≈¥2,400）で確定し、残額は店舗でお支払いいただきます。<br>オンラインカード予約：<a href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klook</a>（海外カードOK・24時間前まで無料キャンセル）。当日はKlookバウチャーを店舗でご提示ください。</p>
 <div class="perk" aria-label="ご来店特典">
 <p class="perk-h"><span aria-hidden="true">🎁</span>ご来店特典</p>
 <p class="perk-lead">BOOTHのグッズをご購入・ご持参で、東丹 Rini Brow の施術がお得に。</p>
@@ -703,7 +719,7 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 <div class="ex-card"><b>1対1のプライベート空間</b><span>完全予約制・お一人ずつ。院長との1対1なので、周りを気にせず施術を受けられます。</span></div>
 <div class="ex-card"><b>定期的なリタッチも歓迎</b><span>まつ毛パーマ・エクステ・眉・リップのメンテナンスに、何度でもどうぞ。日本語のご予約はInstagram DM <strong>@rini__brow</strong> まで。</span></div>
 </div>
-<div class="ex-cta"><a class="pill" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DMで予約（日本語）</a><a class="pill ghost" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naverで予約</a></div>
+<div class="ex-cta"><a class="pill" href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klookで予約（海外カードOK）</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DMで予約（日本語）</a><a class="pill ghost" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naverで予約</a></div>
 </div>
 </section>
 <style>
@@ -731,11 +747,11 @@ footer .fnav a{text-decoration:underline;text-underline-offset:4px}footer{positi
 <dt>アクセス</dt><dd>ソウル・水西（スソ）駅 → SRT 東丹（トンタン）駅 約16分・₩7,500（≈¥900）<br>東丹駅 → サロン タクシー約13分（3.8km）／村バス17番「文化センター」下車<br>お車（駐在員・ご家族）：サムスン電子 華城キャンパス 約10分・器興キャンパス 約14分・水原駅 約30分（混雑のない時間帯の目安）</dd>
 <dt>営業時間</dt><dd>月〜土 10:00–20:00（日曜定休）· 100%予約制</dd>
 <dt>日本語対応</dt><dd>予約DMは日本語でOK。当日は日韓対訳オーダーカードを指さすだけで、カール・濃さ・痛み調整まで伝わります。まつ毛パーマは施術後24〜48時間の洗顔控えめを推奨しているため、滞在1〜2日目のご来店が安心です。</dd>
-<dt>予約</dt><dd>Naver予約は予約金 ₩20,000（≈¥2,400）で確定、残額は店舗で精算。日本語は <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram @rini__brow</a> のDMでOK</dd>
+<dt>予約</dt><dd>Naver予約は予約金 ₩20,000（≈¥2,400）で確定、残額は店舗で精算。日本語は <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram @rini__brow</a> のDMでOK。または <a href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klook</a> でカード決済予約も可能（海外カードOK・24時間前まで無料キャンセル）</dd>
 <dt>お支払い</dt><dd>クレジットカード · 現金 · 華城地域通貨 · ゼロペイ · 簡単決済<span class="sub">駐車場：センタープラザ建物内無料（満車時は近くのダウン公営駐車場を1時間30分サポート）</span></dd>
 <dt>注意事項</dt><dd>まつ毛施術当日はマスカラ・ビューラーなし（ノーメイクの目元）でご来店ください。コンタクトレンズの方は保存ケース・眼鏡のご持参が安心です。詳しい注意事項は <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram</a> のハイライトにまとめています</dd>
 </dl>
-<div class="ctas"><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naverで予約</a><a class="pill light" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DM（日本語予約）</a><a class="pill ghost" href="https://pf.kakao.com/_lvUzxj/chat" target="_blank" rel="noopener">KakaoTalkで相談</a></div>
+<div class="ctas"><a class="pill light" href="https://www.klook.com/ja/activity/263419/" target="_blank" rel="noopener">Klookで予約</a><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naverで予約</a><a class="pill light" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram DM（日本語予約）</a><a class="pill ghost" href="https://pf.kakao.com/_lvUzxj/chat" target="_blank" rel="noopener">KakaoTalkで相談</a></div>
 </div>
 <div class="vid"><video id="vid" src="../assets/work.mp4" poster="../assets/work_poster.jpg" muted loop playsinline preload="metadata" aria-label="院長の施術の様子"></video></div>
 </div>

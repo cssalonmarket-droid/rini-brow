@@ -17,7 +17,8 @@
       { re: /place\.naver\.com/i, channel: 'naver_place' },
       { re: /instagram\.com\/rini__brow/i, channel: 'instagram_dm' },
       { re: /pf\.kakao\.com/i, channel: 'kakao_talk' },
-      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' }
+      { re: /rinibrow\.booth\.pm/i, channel: 'booth_shop' },
+      { re: /klook\.com\/[a-z-]+\/activity\/263419/i, channel: 'klook' }
     ];
     document.addEventListener('click', function (e) {
       var el = e.target;
@@ -234,6 +235,23 @@
             "@type": "Reservation",
             "name": "Instagram DM 预约咨询（中文）"
           }
+        },
+        {
+          "@type": "ReserveAction",
+          "name": "Klook 在线预约（信用卡付款）",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://www.klook.com/zh-CN/activity/263419/",
+            "inLanguage": "zh-CN",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Reservation",
+            "name": "Klook 预约（Rini Brow 活动 263419）"
+          }
         }
       ],
       "aggregateRating": {
@@ -363,7 +381,7 @@
           "name": "可以用中文预约吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。欢迎用中文私信 Instagram @rini__brow（https://www.instagram.com/rini__brow/），店家会借助翻译工具回复，英文也可以。Naver 预约（https://m.place.naver.com/place/1486628459/ticket）即时确认，需线上支付定金 ₩20,000（≈ ¥100 RMB），尾款到店支付。"
+            "text": "可以。欢迎用中文私信 Instagram @rini__brow（https://www.instagram.com/rini__brow/），店家会借助翻译工具回复，英文也可以。Naver 预约（https://m.place.naver.com/place/1486628459/ticket）即时确认，需线上支付定金 ₩20,000（≈ ¥100 RMB），尾款到店支付。也可以通过 Klook（https://www.klook.com/zh-CN/activity/263419/）刷卡预约，24 小时前可免费取消。"
           }
         },
         {
@@ -543,7 +561,7 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 <p class="tag"><i></i>首次限定 · 角蛋白翘睫</p>
 <p class="big" data-count="35000" data-prefix="₩">₩35,000<small></small></p>
 <p class="unit">首次到店专享活动价。<span style="display:block;margin-top:4px;font-size:14px;letter-spacing:0">≈ ¥176 RMB <small style="font-size:11px;font-weight:500">· ₩199.35 = ¥1（2026-12-24 韩国银行基准汇率）仅供参考</small></span></p>
-<div class="btnrow"><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">以这个价格预约</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信（中文可）</a></div>
+<div class="btnrow"><a class="pill light" href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook 预约</a><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">以这个价格预约</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信（中文可）</a></div>
 <ul class="mini"><li>保湿角蛋白翘睫 <b>₩40,000 <span class="conv">≈¥201 RMB</span></b></li><li>黑精华滋养翘睫 <b>₩45,000 <span class="conv">≈¥226 RMB</span></b></li></ul>
 </div>
 <div class="macro"><img src="../assets/res4.jpg" alt="角蛋白翘睫效果近景"></div>
@@ -700,10 +718,11 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 </table>
 <p class="fx">₩ 为韩元。人民币（≈ ¥）按 ₩199.35 = ¥1（2026-12-24 韩国银行基准汇率）换算，仅供参考，实际付款以韩元结算。首次到店立减 ₩5,000（≈ ¥25）。眉・唇按完成范围在咨询后确认。</p>
 <div class="cta-row">
+<a class="pill" href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook 预约（可刷卡）</a>
 <a class="pill" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naver 预约（即时确认）</a>
 <a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信（中文可）</a>
 </div>
-<p class="note">美睫嫁接、Signature lash、男士眉部，会在现场查看眼型并咨询后报价。<br>Naver 预约需支付定金 ₩20,000（≈ ¥100 RMB）即可确认，尾款到店支付。</p>
+<p class="note">美睫嫁接、Signature lash、男士眉部，会在现场查看眼型并咨询后报价。<br>Naver 预约需支付定金 ₩20,000（≈ ¥100 RMB）即可确认，尾款到店支付。<br>线上刷卡预约：<a href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook</a>（可刷海外卡・24 小时前免费取消）。到店请出示 Klook 凭证。</p>
 <div class="perk" aria-label="到店福利">
 <p class="perk-h"><span aria-hidden="true">🎁</span>到店福利</p>
 <p class="perk-lead">购买或携带 BOOTH 周边商品，到东滩 Rini Brow 做项目可享折扣。</p>
@@ -822,7 +841,7 @@ header .pill.ghost:hover,header.on-dark .pill.ghost:hover{background:var(--butte
 <div class="ex-card"><b>1 对 1 私人空间</b><span>100% 预约制，一次只服务一位客人，在独立空间与院长一对一舒适施术。</span></div>
 <div class="ex-card"><b>欢迎定期回访・补色</b><span>翘睫、美睫嫁接、眉、雾唇都可以定期回来维护。预约请私信 Instagram <strong>@rini__brow</strong>（可用中文）。</span></div>
 </div>
-<div class="ex-cta"><a class="pill" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信预约（中文）</a><a class="pill ghost" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naver 预约</a></div>
+<div class="ex-cta"><a class="pill" href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook 预约（海外卡 OK）</a><a class="pill ghost" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信预约（中文）</a><a class="pill ghost" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naver 预约</a></div>
 </div>
 </section>
 <style>
@@ -849,11 +868,11 @@ footer .fnav a{text-decoration:underline;text-underline-offset:4px}footer{positi
 <dt>地址</dt><dd>京畿道 华城市 东滩区 东滩盘石路 124<br>Centa Plaza 1 楼 111 号（后方电梯对面・黄色门）· <a href="https://map.naver.com/p/search/%EB%A6%AC%EB%8B%88%EB%B8%8C%EB%A1%9C%EC%9A%B0%20%EB%8F%99%ED%83%84" target="_blank" rel="noopener">查看地图</a><span class="kr" lang="ko">경기도 화성시 동탄구 동탄반석로 124, 센타프라자 1층 111호</span><span class="sub">请把上面的韩文地址给出租车司机看。</span></dd>
 <dt>交通</dt><dd>首尔・水西站 → SRT 东滩站 约 16 分钟・₩7,500（≈ ¥38 RMB）<br>东滩站 → 沙龙 打车约 13 分钟（3.8km）／村巴 17 路「文化中心」下车<br>自驾：三星电子华城园区约 10 分钟・器兴园区约 14 分钟・平泽园区约 45 分钟・水原站约 30 分钟・平泽站约 55 分钟<span class="sub">路况顺畅时的参考时间（TMAP，2026-12-27），实际可能因路况增加。</span></dd>
 <dt>营业时间</dt><dd>周一〜周六 10:00–20:00（周日休息）· 100% 预约制</dd>
-<dt>预约</dt><dd>Naver 预约支付定金 ₩20,000（≈ ¥100 RMB）即确认，尾款到店支付。中文请私信 <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram @rini__brow</a>（借助翻译工具回复，英文也可以）</dd>
+<dt>预约</dt><dd>Naver 预约支付定金 ₩20,000（≈ ¥100 RMB）即确认，尾款到店支付。中文请私信 <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram @rini__brow</a>（借助翻译工具回复，英文也可以）。或用 <a href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook</a> 刷卡预约（海外卡 OK・24 小时前可免费取消）</dd>
 <dt>付款</dt><dd>信用卡 · 现金 · 华城地域货币 · Zero Pay · 快捷支付<span class="sub">停车：Centa Plaza 楼内免费（车位满时，附近多恩公共停车场补助 1 小时 30 分钟）</span></dd>
 <dt>注意事项</dt><dd>项目前后注意事项整理在 <a href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram</a> 精选动态里</dd>
 </dl>
-<div class="ctas"><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naver 预约</a><a class="pill light" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信（中文）</a><a class="pill ghost" href="https://pf.kakao.com/_lvUzxj/chat" target="_blank" rel="noopener">KakaoTalk 联系</a></div>
+<div class="ctas"><a class="pill light" href="https://www.klook.com/zh-CN/activity/263419/" target="_blank" rel="noopener">Klook 预约</a><a class="pill light" href="https://m.place.naver.com/place/1486628459/ticket" target="_blank" rel="noopener">Naver 预约</a><a class="pill light" href="https://www.instagram.com/rini__brow/" target="_blank" rel="noopener">Instagram 私信（中文）</a><a class="pill ghost" href="https://pf.kakao.com/_lvUzxj/chat" target="_blank" rel="noopener">KakaoTalk 联系</a></div>
 </div>
 <div class="vid"><video id="vid" src="../assets/work.mp4" poster="../assets/work_poster.jpg" muted loop playsinline preload="metadata" aria-label="院长操作画面"></video></div>
 </div>
